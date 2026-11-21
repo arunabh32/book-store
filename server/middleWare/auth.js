@@ -5,7 +5,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'baked';
 
 // authentication 
 
-exports.requiredAuth = async (req,res ,next)=>{
+exports.requireAuth = async (req,res ,next)=>{
     try{    
         const authHeader = req.headers.authorization;
         if(!authHeader || !authHeader.startsWith('Bearer ')) {

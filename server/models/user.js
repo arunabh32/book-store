@@ -12,7 +12,8 @@ const userSchema = new Schema({
     password:{
         type:String,
         required:true
-    },role:{
+    },
+    role:{
         type:String , 
         enum :['user' , 'admin'] ,
         default : 'user'
@@ -25,12 +26,13 @@ const userSchema = new Schema({
 });
 //runs before every save()
 
-userSchema.pre('save',async function(next){
+userSchema.pre('save',async function(){
     //helps prevent double hashing of the password
-    if(!this.isModified('password')) return next();
+    
+    if(!this.isModified('password')) return ;
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
-    next();
+    ;
 })
 
 module.exports = mongoose.model('User' , userSchema );
