@@ -11,22 +11,24 @@ const {requireAuth} = require('../middleWare/auth');
 router.post('/',requireAuth , async (req,res)=>{
     try{   
         //Get the users cart 
-        const cart = await Cart.findOne({user :req.user._id}).populate('items.book');
-
+        const cart = await Cart.findOne({user :req.user._id}).populate('items.book','title price stock');
+        console.log(cart)
         if(!cart || cart.items.length === 0){
             return res.status(400).json({message:'Cart is Empty'});
         }
         let orderItems =[];
-        let totalprice = 0;
+        let totalPrice = 0;
      
 
         //looping through the cart items and reducing the stock 
-
-        for(const item of cart.items) {
-            const updatedBook = await Book.findOneAndUpdate(
+         for(const item of cart.items){
+            console.log(item);
+        }
+        for(let item of cart.items) {
+            const updatedBook = await Book.findOneAndReplace(
                 {_id :item.book._id , stock :{$gte : item.quantity} },//condition
                 {$inc : {stock: -item.quantity}},//action
-                {new : true}
+               { returnDocument: 'after' }
             );
             if (!updatedBook) {
                 return res.status(400).json({
@@ -38,13 +40,14 @@ router.post('/',requireAuth , async (req,res)=>{
                 book :item.book._id,
                 title: item.book.title,
                 price : item.book.price,
-                quanity: item.quantity
+                quantity: item.quantity
             });
         }
         const order = new Order({
             user:req.user._id,
             items: orderItems,
-            totalAmount: cart.totalPrice
+           totalprice: cart.totalprice,
+           
         });
         await order.save();
 

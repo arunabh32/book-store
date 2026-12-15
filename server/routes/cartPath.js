@@ -14,7 +14,7 @@ router.post('/',requireAuth, async (req,res)=>{
         if (products.length === 0) {
             return res.status(400).json({ message: 'No items provided' });
         }
-
+       
      
         let cart = await Cart.findOne({user: req.user._id })
         if (!cart) {
@@ -66,6 +66,7 @@ catch(err){
 router.get('/', requireAuth, async (req,res)=>{
     try{
         const cart = await Cart.findOne({user : req.user._id}).populate('items.book',)
+        console.log(cart)
         if(!cart) return res.json({items :[], total:0});
 
         const total = cart.items.reduce((sum, item)=>{

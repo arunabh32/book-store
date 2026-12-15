@@ -18,3 +18,10 @@ const updatedBook = await Book.findOneAndUpdate(
 );
 
 we pick the right books by id  , stock 
+
+
+order post route :
+we set the cart with the user and the books associated to them (their order)
+
+orderItems[array of the items added]
+total price;:method of updation ->
