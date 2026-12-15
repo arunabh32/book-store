@@ -3,7 +3,7 @@ const router = express.Router();
 const User = require('../models/user');
 const Cart = require('../models/Cart');
 const Book = require('../models/Book');
-const {requireAuth ,authorize} = require('../middleWare/auth');
+const {requireAuth } = require('../middleWare/auth');
 
 
 //Add to Cart 
