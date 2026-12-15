@@ -1,0 +1,20 @@
+order route 
+gets the cart infor ; does the required accounting steps 
+1.adding prices 
+2. removing the inventory tally 
+assignt he order to a user ; so it can be tracked later on 
+
+ const updatedBook = await Book.findOneAndUpdate(
+                {_id :item.book._id , stock :{$gte : item.quantity} },//condition 1
+                {$inc : {stock: -item.quantity}},//action
+                {new : true})
+
+                
+                
+const updatedBook = await Book.findOneAndUpdate(
+  { _id: item.book._id, stock: { $gte: item.quantity } }, // condition
+  { $inc: { stock: -item.quantity } },                    // action
+  { new: true }                                            // options
+);
+
+we pick the right books by id  , stock 
